@@ -123,6 +123,15 @@ Approved updates remove only the outdated InterProScan version before the new
 release is downloaded. For unattended runs, set
 `-e DNMB_INTERPROSCAN_UPDATE=always`; use `never` to keep the installed release.
 
+## Tested environment, install time and demo
+
+- **Tested on:** macOS 27.3 on an Apple M1 Pro (10 cores, 32 GB RAM), Docker Desktop, `linux/amd64` image under emulation, CPU only.
+- **Typical install time:** pulling the image (about 25 GB) took about 17 minutes. The shared tool/database cache in `~/.dnmb-cache` (about 130 GB) is downloaded on the first run; allow a few hours depending on the network.
+- **Demo data:** any single GenBank file, for example the RefSeq GenBank file of *Geobacillus kaustophilus* HTA426 (GCF_000009785.1).
+- **Demo run:** put the GenBank file in an empty folder and run the Quick Start command above from that folder.
+- **Expected output:** the integrated `*_total.xlsx` table, `visualizations/` and one `dnmb_module_*` folder per module in the same folder.
+- **Expected run time:** about 4.5–5 hours for one complete genome (default modules, CPU only, cache already downloaded). The longest steps are DefensePredictor (about 1 hour), Promotech (about 50 minutes) and REBASEfinder (about 20 minutes).
+
 ## Optional Shell Launcher
 
 If you prefer not to type the Docker command manually, use the bundled shell
